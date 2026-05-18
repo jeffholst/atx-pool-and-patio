@@ -7,6 +7,7 @@ const ContactForm: React.FC = () => {
     name: '',
     email: '',
     phone: '',
+    address: '',
     message: ''
   });
   
@@ -32,7 +33,7 @@ const ContactForm: React.FC = () => {
       .then(() => {
         setIsSubmitting(false);
         setFormSubmitted(true);
-        setFormData({ name: '', email: '', phone: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', address: '', message: '' });
         
         // Reset success message after 5 seconds
         setTimeout(() => {
@@ -119,7 +120,7 @@ const ContactForm: React.FC = () => {
                       value={formData.name}
                       onChange={handleChange}
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-poolblue focus:border-transparent"
-                      placeholder="Your Name"
+                      placeholder="John Doe"
                       required
                     />
                   </div>
@@ -133,7 +134,7 @@ const ContactForm: React.FC = () => {
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-poolblue focus:border-transparent"
-                      placeholder="Your Email"
+                      placeholder="john@example.com"
                       required
                     />
                   </div>
@@ -147,10 +148,21 @@ const ContactForm: React.FC = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-poolblue focus:border-transparent"
-                      placeholder="Your Phone Number"
+                      placeholder="(512) 638-7703"
                     />
                   </div>
-                  
+
+                  <div className="mb-4">
+                    <label htmlFor="address" className="block text-gray-700 font-medium mb-2">Address</label>
+                    <input
+                      id="address"
+                      name="address"
+                      value={formData.address}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-poolblue focus:border-transparent"
+                      placeholder="123 Main St, Bee Cave, TX 78738"
+                    />
+                  </div>
                   <div className="mb-6">
                     <label htmlFor="message" className="block text-gray-700 font-medium mb-2">Message</label>
                     <textarea

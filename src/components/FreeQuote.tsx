@@ -7,6 +7,7 @@ const FreeQuote: React.FC = () => {
     name: '',
     email: '',
     phone: '',
+    address: '', 
     poolSize: 'small',
     service: 'cleaning',
   });
@@ -37,7 +38,7 @@ const FreeQuote: React.FC = () => {
       .then(() => {
         setIsSubmitting(false);
         setFormSubmitted(true);
-        setFormData({ name: '', email: '', phone: '', poolSize: '', service: '' });
+        setFormData({ name: '', email: '', phone: '', address: '', poolSize: '', service: '' });
         
         // Reset success message after 5 seconds
         setTimeout(() => {
@@ -140,7 +141,21 @@ const FreeQuote: React.FC = () => {
                       <option value="unknown">I don't know</option>
                     </select>
                   </div>
-                  
+
+                  <div className="md:col-span-2">
+                    <label htmlFor="address" className="block text-gray-700 font-medium mb-2">Address</label>
+                    <input
+                      type="text"
+                      id="address"
+                      name="address"
+                      value={formData.address}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-poolblue focus:border-transparent"
+                      placeholder="123 Main St, Bee Cave, TX 78738"
+                      required
+                    />
+                  </div>
+
                   <div className="md:col-span-2">
                     <label htmlFor="service" className="block text-gray-700 font-medium mb-2">Service Needed</label>
                     <select
