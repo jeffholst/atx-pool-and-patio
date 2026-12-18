@@ -2,15 +2,19 @@ import React, { useRef, useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { RECAPTCHA_SITE_KEY, TEMPLATES, sendErrorMessage, sendWithCaptcha } from '@/lib/email';
 
+// Starting values, also used to clear the form after a send. The dropdowns must
+// reset to a real option, or React state and the visible selection get out of sync.
+const initialFormData = {
+  name: '',
+  email: '',
+  phone: '',
+  address: '',
+  poolSize: 'small',
+  service: 'cleaning',
+};
+
 const FreeQuote: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    address: '', 
-    poolSize: 'small',
-    service: 'cleaning',
-  });
+  const [formData, setFormData] = useState(initialFormData);
   
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,7 +48,7 @@ const FreeQuote: React.FC = () => {
       .then(() => {
         setIsSubmitting(false);
         setFormSubmitted(true);
-        setFormData({ name: '', email: '', phone: '', address: '', poolSize: '', service: '' });
+        setFormData(initialFormData);
         
         // Reset success message after 5 seconds
         setTimeout(() => {
