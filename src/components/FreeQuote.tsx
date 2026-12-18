@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
-import emailjs from 'emailjs-com';
+import { RECAPTCHA_SITE_KEY, TEMPLATES, sendErrorMessage, sendWithCaptcha } from '@/lib/email';
 
 const FreeQuote: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -15,6 +15,13 @@ const FreeQuote: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [captchaValue, setCaptchaValue] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+
+  // A reCAPTCHA token is single-use: clear it after every send attempt.
+  const resetCaptcha = () => {
+    recaptchaRef.current?.reset();
+    setCaptchaValue(null);
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -32,9 +39,8 @@ const FreeQuote: React.FC = () => {
       return;
     }
     setIsSubmitting(true);
- 
-    // Use EmailJS to send the email
-    emailjs.send('service_0a98hc8', 'template_8d48mpb', formData, 'BT0Lh4gv5Z1T0wMq8')
+
+    sendWithCaptcha(TEMPLATES.freeQuote, formData, captchaValue)
       .then(() => {
         setIsSubmitting(false);
         setFormSubmitted(true);
@@ -47,9 +53,10 @@ const FreeQuote: React.FC = () => {
       })
       .catch((error) => {
         console.error('EmailJS error:', error);
-        alert('There was an error sending your message. Please try again later.');
+        alert(sendErrorMessage(error));
         setIsSubmitting(false);
-      });
+      })
+      .finally(resetCaptcha);
   };
 
   return (
@@ -178,8 +185,10 @@ const FreeQuote: React.FC = () => {
                 
                 <div className="pt-2">
                   <ReCAPTCHA
-                    sitekey="6LeZqOcqAAAAAAwsaZxNBKWgcsGgwXpu4-tSOHTI"
+                    ref={recaptchaRef}
+                    sitekey={RECAPTCHA_SITE_KEY}
                     onChange={handleCaptchaChange}
+                    onExpired={() => setCaptchaValue(null)}
                   />
                 </div>
                 <div className="pt-2">
