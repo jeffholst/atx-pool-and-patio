@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Hero from '../components/Hero';
 import WhyChooseUs from '../components/WhyChooseUs';
 import Services from '../components/Services';
+import Transformations from '../components/Transformations';
 import Testimonials from '../components/Testimonials';
 import ContactForm from '../components/ContactForm';
 import FreeQuote from '../components/FreeQuote';
@@ -17,6 +18,7 @@ const Index: React.FC = () => {
       <Hero />
       <WhyChooseUs />
       <Services />
+      <Transformations />
       <Testimonials />
       <FreeQuote />
       <FAQ />

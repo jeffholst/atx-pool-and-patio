@@ -11,6 +11,7 @@ const Navbar: React.FC = () => {
   const menuItems = [
     { label: 'About Us', href: '#about' },
     { label: 'Services', href: '#services' },
+    { label: 'Results', href: '#transformations' },
     { label: 'FAQs', href: '#faqs' },
     { label: 'Contact', href: '#contact' },
   ];
