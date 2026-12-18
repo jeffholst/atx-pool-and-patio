@@ -73,6 +73,8 @@ const PoolCompare: React.FC<Transformation & { mode: Mode; delay?: number }> = (
   const frameRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>();
   const draggingRef = useRef(false);
+  const autoplayTimerRef = useRef<number>();
+  const userTookOverRef = useRef(false); // once the user interacts, never autoplay
   const [level, setLevel] = useState(0); // 0 = empty (before), 100 = full (after)
   const [touched, setTouched] = useState(false);
   const levelRef = useRef(level);
@@ -86,6 +88,12 @@ const PoolCompare: React.FC<Transformation & { mode: Mode; delay?: number }> = (
   // Tween from current level to target; chains through a list of steps.
   const animateTo = useCallback((steps: { to: number; ms: number; hold?: number }[]) => {
     stopAnim();
+    if (steps.length === 0) return;
+    // Reduced motion: jump straight to the final position, no tween.
+    if (prefersReducedMotion()) {
+      setLevel(steps[steps.length - 1].to);
+      return;
+    }
     let from: number | null = null;
     let i = 0;
     let start = 0;
@@ -126,12 +134,13 @@ const PoolCompare: React.FC<Transformation & { mode: Mode; delay?: number }> = (
       setLevel(50);
       return;
     }
-    let timer: number;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           io.disconnect();
-          timer = window.setTimeout(() => {
+          if (userTookOverRef.current) return;
+          autoplayTimerRef.current = window.setTimeout(() => {
+            if (userTookOverRef.current) return;
             animateTo([
               { to: 100, ms: 2600, hold: 900 },
               { to: 50, ms: 1100 },
@@ -144,7 +153,7 @@ const PoolCompare: React.FC<Transformation & { mode: Mode; delay?: number }> = (
     io.observe(el);
     return () => {
       io.disconnect();
-      window.clearTimeout(timer);
+      window.clearTimeout(autoplayTimerRef.current);
       stopAnim();
     };
   }, [animateTo, delay]);
@@ -157,7 +166,10 @@ const PoolCompare: React.FC<Transformation & { mode: Mode; delay?: number }> = (
       : clamp(100 - ((clientX - rect.left) / rect.width) * 100);
   };
 
+  // Any user input cancels both a running animation and a pending autoplay.
   const interact = () => {
+    userTookOverRef.current = true;
+    window.clearTimeout(autoplayTimerRef.current);
     stopAnim();
     setTouched(true);
   };
@@ -341,7 +353,7 @@ const PoolCompare: React.FC<Transformation & { mode: Mode; delay?: number }> = (
           <button
             type="button"
             onClick={() => {
-              setTouched(true);
+              interact();
               animateTo([{ to: 0, ms: 900 }]);
             }}
             className={`px-3 py-1.5 transition-colors ${
@@ -355,7 +367,7 @@ const PoolCompare: React.FC<Transformation & { mode: Mode; delay?: number }> = (
           <button
             type="button"
             onClick={() => {
-              setTouched(true);
+              interact();
               animateTo([{ to: 100, ms: 900 }]);
             }}
             className={`px-3 py-1.5 transition-colors ${level >= 50 ? 'bg-poolblue text-white' : 'text-white hover:bg-white/10'}`}
