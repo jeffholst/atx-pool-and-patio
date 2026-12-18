@@ -8,6 +8,12 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
+  build: {
+    // Keep Vite 5's browser support (its former 'modules' target). Vite 7's default,
+    // 'baseline-widely-available', would drop Safari 14-15 (older iPhones) and
+    // Chrome/Edge < 107.
+    target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
+  },
   plugins: [
     react()
   ].filter(Boolean),
