@@ -4,7 +4,7 @@
 
 **URL**: https://github.com/jeffholst/atx-pool-and-patio 
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Requirements: **Node.js 20.19+ or 22.12+** (needed by Vite 7) and npm. The easiest way to get the right version is [nvm](https://github.com/nvm-sh/nvm#installing-and-updating): run `nvm install` in the project folder, which uses the version in `.nvmrc`. `npm install` stops with an error on an unsupported Node version (`engine-strict` in `.npmrc`).
 
 Follow these steps:
 
@@ -15,7 +15,8 @@ git clone git@github.com:jeffholst/atx-pool-and-patio.git
 # Step 2: Navigate to the project directory.
 cd atx-pool-and-patio
 
-# Step 3: Install the necessary dependencies.
+# Step 3: Use the project's Node version (reads .nvmrc), then install dependencies.
+nvm install
 npm i
 
 # Step 4: Start the development server with auto-reloading and an instant preview.
