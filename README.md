@@ -35,17 +35,19 @@ This project is built with:
 ## How can I deploy this project?
 
 Deployment is automatic. Every push to `main` (including merging a pull request) runs the
-[Deploy to GitHub Pages](.github/workflows/deploy.yml) workflow, which installs, typechecks,
+[Deploy to GitHub Pages](.github/workflows/deploy.yml) workflow, which installs, lints, typechecks,
 builds and publishes the site to https://atxpoolandpatio.com, usually within about a minute.
 
-- Pull requests run the same install, typecheck and build as a check, without deploying, so a broken build shows up before merging.
+- Pull requests run the same install, lint, typecheck and build as a check, without deploying. `main` is protected: changes go in through a pull request, and it can only be merged once that `build` check passes.
 - Watch progress, or re-run a deploy, in the repository's **Actions** tab ("Run workflow" deploys `main` on demand).
 - The build output (`dist/`) is not committed; it's built fresh by the workflow.
 - The custom domain is set in repo **Settings → Pages** (and kept in `public/CNAME`).
 
-To check a production build locally:
+To run the same checks locally before opening a pull request:
 
 ```sh
+npm run lint
+npx tsc --noEmit -p tsconfig.app.json
 npm run build
 npm run preview
 ```
