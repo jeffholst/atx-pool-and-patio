@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
-import { RECAPTCHA_SITE_KEY, TEMPLATES, sendErrorMessage, sendWithCaptcha } from '@/lib/email';
+import LazyRecaptcha, { type RecaptchaHandle } from '@/components/LazyRecaptcha';
+import { TEMPLATES, sendErrorMessage, sendWithCaptcha } from '@/lib/email';
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -14,7 +14,7 @@ const ContactForm: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [captchaValue, setCaptchaValue] = useState<string | null>(null);
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const recaptchaRef = useRef<RecaptchaHandle>(null);
 
   // A reCAPTCHA token is single-use: clear it after every send attempt.
   const resetCaptcha = () => {
@@ -185,9 +185,8 @@ const ContactForm: React.FC = () => {
                   </div>
                   
                   <div className="mb-6">
-                    <ReCAPTCHA
+                    <LazyRecaptcha
                       ref={recaptchaRef}
-                      sitekey={RECAPTCHA_SITE_KEY}
                       onChange={setCaptchaValue}
                       onExpired={() => setCaptchaValue(null)}
                     />
