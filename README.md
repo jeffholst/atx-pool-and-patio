@@ -25,19 +25,27 @@ npm run dev
 
 ## What technologies are used for this project?
 
-This project is built with .
+This project is built with:
 
 - Vite
 - TypeScript
 - React
-- shadcn-ui
 - Tailwind CSS
 
 ## How can I deploy this project?
 
-This project is hosted on GitHub Pages. To deploy the project, run the following commands:
+Deployment is automatic. Every push to `main` (including merging a pull request) runs the
+[Deploy to GitHub Pages](.github/workflows/deploy.yml) workflow, which installs, typechecks,
+builds and publishes the site to https://atxpoolandpatio.com, usually within about a minute.
+
+- Pull requests run the same install, typecheck and build as a check, without deploying, so a broken build shows up before merging.
+- Watch progress, or re-run a deploy, in the repository's **Actions** tab ("Run workflow" deploys `main` on demand).
+- The build output (`dist/`) is not committed; it's built fresh by the workflow.
+- The custom domain is set in repo **Settings → Pages** (and kept in `public/CNAME`).
+
+To check a production build locally:
 
 ```sh
-npm run predeploy
-npm run deploy
+npm run build
+npm run preview
 ```
