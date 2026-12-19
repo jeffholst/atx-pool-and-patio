@@ -51,3 +51,32 @@ npx tsc --noEmit -p tsconfig.app.json
 npm run build
 npm run preview
 ```
+
+## Logo for emails and signatures
+
+The site hosts PNG copies of the logo at permanent addresses, for email signatures,
+newsletters and anywhere else that links to an image. Keep these file names: emails
+already sent point at them, so renaming or deleting a file breaks the logo in those emails.
+
+| File | Size | Use |
+|---|---|---|
+| https://atxpoolandpatio.com/email/atx-logo.png | 300×307 | Email signatures. Display at 100–150px wide. |
+| https://atxpoolandpatio.com/email/atx-logo-large.png | 480×492 | Email headers and newsletters. Display at up to 240px wide. |
+
+Both are PNG (the format every email client supports, unlike SVG or WebP) with a white
+background, so the black lettering stays readable when an email app uses dark mode. Each is
+twice the display size, so it stays sharp on high-resolution screens.
+
+For an HTML signature, always set the width and height in the `<img>` tag, so it isn't shown
+at full size:
+
+```html
+<a href="https://atxpoolandpatio.com/">
+  <img src="https://atxpoolandpatio.com/email/atx-logo.png" width="120" height="123"
+       alt="ATX Pool and Patio" style="display:block;border:0;">
+</a>
+```
+
+In Gmail's signature editor, choose **Insert image → Web Address (URL)** and paste the logo's
+address, then pick the small size. Linking to the hosted file (rather than uploading a copy)
+keeps the logo the same everywhere.
