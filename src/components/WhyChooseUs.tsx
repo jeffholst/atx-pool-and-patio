@@ -45,7 +45,7 @@ const WhyChooseUs: React.FC = () => {
     <section id="about" className="section-padding bg-white">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12 md:mb-16">
-          <img src="logo_md.png" alt="ATX Pool and Patio Logo" className="mx-auto mb-4 w-100 h-100" />
+          <img src="logo_md.webp" alt="ATX Pool and Patio Logo" width={432} height={444} loading="lazy" className="mx-auto mb-4" />
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
