@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
-import { RECAPTCHA_SITE_KEY, TEMPLATES, sendErrorMessage, sendWithCaptcha } from '@/lib/email';
+import LazyRecaptcha, { type RecaptchaHandle } from '@/components/LazyRecaptcha';
+import { TEMPLATES, sendErrorMessage, sendWithCaptcha } from '@/lib/email';
 
 // Starting values, also used to clear the form after a send. The dropdowns must
 // reset to a real option, or React state and the visible selection get out of sync.
@@ -19,7 +19,7 @@ const FreeQuote: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [captchaValue, setCaptchaValue] = useState<string | null>(null);
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const recaptchaRef = useRef<RecaptchaHandle>(null);
 
   // A reCAPTCHA token is single-use: clear it after every send attempt.
   const resetCaptcha = () => {
@@ -188,9 +188,8 @@ const FreeQuote: React.FC = () => {
                 </div>
                 
                 <div className="pt-2">
-                  <ReCAPTCHA
+                  <LazyRecaptcha
                     ref={recaptchaRef}
-                    sitekey={RECAPTCHA_SITE_KEY}
                     onChange={handleCaptchaChange}
                     onExpired={() => setCaptchaValue(null)}
                   />
