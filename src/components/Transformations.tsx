@@ -401,8 +401,10 @@ const Transformations: React.FC = () => {
               transformation
             </span>
           </h2>
-          <p className="mt-4 text-lg text-sky-100/80">
-            These pools came to us drained. Drag the waterline to compare each one before and after.
+          <p className="mt-4 text-balance text-lg text-sky-100/80">
+            These pools came to us cracked, faded and crying out for help. Now they&rsquo;re sparkling
+            and <span className="whitespace-nowrap">cannonball-ready.</span> Drag the waterline to see
+            each one before and after.
           </p>
         </div>
 
