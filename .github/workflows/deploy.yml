@@ -1,5 +1,6 @@
 # Build the site and publish it to GitHub Pages (atxpoolandpatio.com)
-# on every push to main. Can also be run manually from the Actions tab.
+# on every push to main. Can also be run manually from the Actions tab;
+# only a run on main deploys (a manual run on another branch just builds).
 # Pull requests run the build only (no deploy), as a check before merging.
 # Requires repo Settings → Pages → Source: "GitHub Actions".
 name: Deploy to GitHub Pages
@@ -11,16 +12,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege by default: the build job (which runs PR code) can only
+# read the repo. Pages and OIDC permissions are granted to the deploy job only.
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-# One deployment at a time; a newer push replaces a queued one, but an
-# in-progress deployment is allowed to finish.
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -43,14 +38,24 @@ jobs:
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # One deployment at a time; a newer deploy replaces a queued one, but an
+    # in-progress deployment is allowed to finish. Scoped to this job so PR
+    # builds never queue behind (or cancel) a deploy.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
