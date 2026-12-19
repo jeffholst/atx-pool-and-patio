@@ -1,4 +1,5 @@
-import React, { Suspense, forwardRef, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, forwardRef, lazy, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import type ReCAPTCHAWidget from 'react-google-recaptcha';
 import { RECAPTCHA_SITE_KEY } from '@/lib/email';
 
 // The widget's wrapper and Google's script (~500 KB with its iframes) are only
@@ -32,6 +33,11 @@ const LazyRecaptcha = forwardRef<RecaptchaHandle, LazyRecaptchaProps>(
   ({ onChange, onExpired }, ref) => {
     const [shouldLoad, setShouldLoad] = useState(false);
     const anchorRef = useRef<HTMLDivElement>(null);
+    const widgetRef = useRef<ReCAPTCHAWidget>(null);
+
+    // Expose only reset() to the form. It's a no-op until the widget has loaded,
+    // when there is nothing to reset.
+    useImperativeHandle(ref, () => ({ reset: () => widgetRef.current?.reset() }), []);
 
     useEffect(() => {
       if (shouldLoad) return;
@@ -68,7 +74,7 @@ const LazyRecaptcha = forwardRef<RecaptchaHandle, LazyRecaptchaProps>(
         {shouldLoad ? (
           <Suspense fallback={<Placeholder />}>
             <ReCAPTCHA
-              ref={ref}
+              ref={widgetRef}
               sitekey={RECAPTCHA_SITE_KEY}
               onChange={onChange}
               onExpired={onExpired}
