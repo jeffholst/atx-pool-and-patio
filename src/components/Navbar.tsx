@@ -1,7 +1,12 @@
 
 import React, { useState } from 'react';
 
-const Navbar: React.FC = () => {
+interface NavbarProps {
+  /** True while the header is transparent over the hero photo: use light text. */
+  overHero: boolean;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ overHero }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -21,7 +26,7 @@ const Navbar: React.FC = () => {
       {/* Mobile menu button */}
       <button
         type="button"
-        className="md:hidden text-poolblue"
+        className={`md:hidden transition-colors duration-300 ${overHero ? 'text-white drop-shadow' : 'text-poolblue'}`}
         onClick={toggleMenu}
         aria-label="Toggle menu"
       >
@@ -56,7 +61,9 @@ const Navbar: React.FC = () => {
           <a
             key={index}
             href={item.href}
-            className="px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-poolblue hover:text-white transition-all duration-300 ease-in-out"
+            className={`px-4 py-2 text-sm font-medium rounded-md hover:bg-poolblue hover:text-white transition-all duration-300 ease-in-out ${
+              overHero ? 'text-white drop-shadow' : 'text-gray-700'
+            }`}
           >
             {item.label}
           </a>
