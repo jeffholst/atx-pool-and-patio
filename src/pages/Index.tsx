@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import WhyChooseUs from '../components/WhyChooseUs';
@@ -10,8 +10,12 @@ import ContactForm from '../components/ContactForm';
 import FreeQuote from '../components/FreeQuote';
 import FAQ from '../components/FAQ';
 import Footer from '../components/Footer';
+import { scrollToHashOnLoad } from '@/lib/scrollToHashOnLoad';
 
 const Index: React.FC = () => {
+  // Links like /#free-quote: jump to the section once it exists.
+  useEffect(scrollToHashOnLoad, []);
+
   return (
     <div className="min-h-screen">
       <Header />
