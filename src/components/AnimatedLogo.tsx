@@ -2,6 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 
 type Phase = 'idle' | 'filling' | 'done';
 
+// Keep the bottom 8% of the screen (by height) clear before the fill starts.
+const BOTTOM_MARGIN = 0.08;
+// A logo taller than the screen starts once it covers this share of it.
+const TALL_COVERAGE = 0.9;
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -24,22 +29,46 @@ type AnimatedLogoProps = {
 const AnimatedLogo: React.FC<AnimatedLogoProps> = ({ src, alt, width, height, className = '' }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>(() =>
-    prefersReducedMotion() || typeof IntersectionObserver === 'undefined' ? 'done' : 'idle'
+    prefersReducedMotion() ? 'done' : 'idle'
   );
 
   useEffect(() => {
-    if (phase !== 'idle' || !ref.current) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          io.disconnect();
-          setPhase('filling');
-        }
-      },
-      { threshold: 0.35 }
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
+    const el = ref.current;
+    if (phase !== 'idle' || !el) return;
+    // Checked on every scroll and resize, in viewport pixels, so jumps (fast flicks,
+    // links like /#free-quote) can't slip past between checks.
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const rect = el.getBoundingClientRect();
+      const safeBottom = window.innerHeight * (1 - BOTTOM_MARGIN);
+      if (rect.bottom <= 0) {
+        // Scrolled past without ever seeing it whole: show the finished logo.
+        setPhase('done');
+        return;
+      }
+      // Start once the whole logo is on screen, clear of the bottom edge, so a slow
+      // scroller sees the water rise from the bottom instead of the fill finishing
+      // offscreen. Only if the logo is taller than that space (a phone held sideways)
+      // start once it covers most of it.
+      const fits = rect.height <= safeBottom;
+      const visible = Math.min(rect.bottom, safeBottom) - Math.max(rect.top, 0);
+      const inView = fits
+        ? rect.top >= 0 && rect.bottom <= safeBottom
+        : visible >= safeBottom * TALL_COVERAGE;
+      if (inView) setPhase('filling');
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, [phase]);
 
   // The logo itself is the mask, so the waterline and glint only show over its shapes.
