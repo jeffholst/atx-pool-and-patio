@@ -112,4 +112,82 @@
     0% { background-position: 0% 0%; }
     100% { background-position: 100% 60%; }
   }
+
+  /* About: the logo fills with water once, then glints on hover (AnimatedLogo) */
+  .logo-fx-mask {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .logo-fx-ghost {
+    filter: grayscale(1);
+    opacity: 0.3;
+    transition: opacity 0.6s ease;
+  }
+
+  .logo-fx-color {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .logo-fx-wave {
+    bottom: 0;
+    opacity: 0;
+    transform: translateY(50%);
+  }
+
+  .logo-fx[data-phase='filling'] .logo-fx-color {
+    animation: logo-fill 1.8s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  }
+
+  .logo-fx[data-phase='filling'] .logo-fx-wave {
+    opacity: 1;
+    animation: logo-wave-rise 1.8s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  }
+
+  .logo-fx[data-phase='done'] .logo-fx-color {
+    clip-path: none;
+  }
+
+  .logo-fx[data-phase='done'] .logo-fx-ghost {
+    opacity: 0;
+  }
+
+  @keyframes logo-fill {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes logo-wave-rise {
+    from { bottom: 0; opacity: 1; }
+    85% { opacity: 1; }
+    to { bottom: 100%; opacity: 0; }
+  }
+
+  .logo-fx-glint {
+    background: linear-gradient(
+        110deg,
+        transparent 42%,
+        rgba(255, 255, 255, 0.75) 49%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.75) 51%,
+        transparent 58%
+      )
+      no-repeat;
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    mix-blend-mode: screen;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .logo-fx[data-phase='done']:hover .logo-fx-glint {
+      animation: logo-glint 1.1s ease-in-out;
+    }
+  }
+
+  @keyframes logo-glint {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
 }
