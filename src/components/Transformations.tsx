@@ -10,7 +10,7 @@ type Transformation = {
   tags: string[];
 };
 
-// Drained pools: the "after" rises from the bottom like water filling the pool.
+// Repairs (portrait shots): the "after" rises from the bottom like water filling the pool.
 const fillTransformations: Transformation[] = [
   {
     before: 'pool_a_before.webp',
@@ -25,6 +25,13 @@ const fillTransformations: Transformation[] = [
     title: 'Backyard Pool & Spa',
     subtitle: 'An empty shell turned into a backyard swimming pool.',
     tags: ['Interior Finish', 'Spa', 'Start-Up'],
+  },
+  {
+    before: 'pool_c_before.webp',
+    after: 'pool_c_after.webp',
+    title: 'Spa Tile Makeover',
+    subtitle: 'Stained, patched spa tile replaced with a crisp new waterline.',
+    tags: ['Tile Replacement', 'Spa', 'Repair'],
   },
 ];
 
@@ -408,9 +415,12 @@ const Transformations: React.FC = () => {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-12 md:grid-cols-2 md:gap-10">
+        {/* Centered wrap so an odd card never sits alone on the left */}
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-12 md:gap-8">
           {fillTransformations.map((t, i) => (
-            <PoolCompare key={t.title} {...t} mode="fill" delay={i * 450} />
+            <div key={t.title} className="w-full md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]">
+              <PoolCompare {...t} mode="fill" delay={i * 450} />
+            </div>
           ))}
         </div>
 
