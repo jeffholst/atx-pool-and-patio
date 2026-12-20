@@ -52,7 +52,7 @@ const AnimatedLogo: React.FC<AnimatedLogoProps> = ({ src, alt, width, height, cl
       style={{ maxWidth: width }}
       data-phase={phase}
     >
-      <img src={src} alt="" aria-hidden="true" className="logo-fx-ghost absolute inset-0 h-full w-full" />
+      <img src={src} alt="" aria-hidden="true" loading="lazy" className="logo-fx-ghost absolute inset-0 h-full w-full" />
       <img
         src={src}
         alt={alt}
