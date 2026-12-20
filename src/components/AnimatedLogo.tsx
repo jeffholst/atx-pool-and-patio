@@ -29,14 +29,23 @@ const AnimatedLogo: React.FC<AnimatedLogoProps> = ({ src, alt, width, height, cl
 
   useEffect(() => {
     if (phase !== 'idle' || !ref.current) return;
+    // Start only once the whole logo is on screen (clear of the bottom edge), so a slow
+    // scroller sees the water rise from the bottom instead of the fill finishing offscreen.
+    // If the logo can't fit (a phone held sideways), start once it fills most of the screen.
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        const root = entry.rootBounds;
+        const fillsScreen = !!root && entry.intersectionRect.height >= root.height * 0.7;
+        if (entry.intersectionRatio >= 0.95 || fillsScreen) {
           io.disconnect();
           setPhase('filling');
+        } else if (!entry.isIntersecting && root && entry.boundingClientRect.bottom <= root.top) {
+          // Scrolled past without ever seeing it whole: show the finished logo.
+          io.disconnect();
+          setPhase('done');
         }
       },
-      { threshold: 0.35 }
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20), rootMargin: '0px 0px -8% 0px' }
     );
     io.observe(ref.current);
     return () => io.disconnect();
